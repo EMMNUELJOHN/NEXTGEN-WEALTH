@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextGen Wealth | Finance · Mindset · Discipline</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --black2: #111111;
+    --black3: #1c1c1c;
+    --grey-dark: #2a2a2a;
+    --grey-mid: #888888;
+    --grey-light: #cccccc;
+    --white: #ffffff;
+    --off-white: #f5f5f5;
+    --off-white2: #e8e8e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--black);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--black);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.4;
+    mix-blend-mode: difference;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(10,10,10,0.97);
+    border-bottom: 1px solid #1f1f1f;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { -webkit-text-stroke: 1px var(--white); color: transparent; }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--grey-light);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--white) !important;
+    color: var(--black) !important;
+    padding: 10px 24px;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+  }
+  .nav-cta:hover { background: var(--grey-light) !important; color: var(--black) !important; }
+
+  /* HERO — BLACK */
+  .hero {
+    height: 100vh;
+    background: var(--black);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .geo { position: absolute; }
+  .geo-1 {
+    width: 700px; height: 700px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.07), transparent);
+    top: -300px; left: -250px;
+    clip-path: polygon(0 0, 100% 0, 55% 100%, 0 70%);
+    animation: geoFloat 10s ease-in-out infinite;
+  }
+  .geo-2 {
+    width: 500px; height: 500px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), transparent);
+    top: -150px; left: 80px;
+    clip-path: polygon(20% 0, 100% 0, 75% 100%, 0 100%);
+    animation: geoFloat 14s ease-in-out infinite reverse;
+  }
+  .geo-3 {
+    width: 350px; height: 900px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+    top: 0; right: -80px;
+    clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%);
+    animation: geoFloat 16s ease-in-out infinite;
+  }
+  .geo-dot {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.05), transparent);
+    bottom: 60px; left: 15%;
+    border-radius: 50%;
+    filter: blur(50px);
+    animation: pulse 5s ease-in-out infinite;
+  }
+
+  @keyframes geoFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(1deg); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.4); opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 20px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(90px, 16vw, 200px);
+    line-height: 0.88;
+    letter-spacing: 6px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+  .hero-title .solid { display: block; color: var(--white); }
+  .hero-title .outline-hero {
+    display: block;
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  .hero-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    margin-top: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+  .hero-tagline span { color: var(--grey-light); }
+
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center;
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .btn-white {
+    background: var(--white); color: var(--black);
+    padding: 14px 38px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-white:hover { background: var(--grey-light); transform: translateY(-2px); }
+
+  .btn-outline-white {
+    border: 1.5px solid rgba(255,255,255,0.3); color: var(--grey-light);
+    padding: 14px 38px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-outline-white:hover { border-color: var(--white); color: var(--white); transform: translateY(-2px); }
+
+  .btn-black {
+    background: var(--black); color: var(--white);
+    padding: 14px 38px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-black:hover { background: var(--black3); transform: translateY(-2px); }
+
+  .btn-outline-black {
+    border: 1.5px solid rgba(0,0,0,0.25); color: #555;
+    padding: 14px 38px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-outline-black:hover { border-color: var(--black); color: var(--black); transform: translateY(-2px); }
+
+  .scroll-indicator {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+  .scroll-indicator span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: #444;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--white), transparent);
+    animation: scrollDrop 1.5s ease infinite;
+  }
+  @keyframes scrollDrop {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS — WHITE */
+  .stats-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--off-white2);
+    padding: 32px 60px;
+    display: flex; justify-content: center; gap: 80px;
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px; color: var(--black); letter-spacing: 2px; line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey-mid); margin-top: 4px;
+  }
+
+  /* ABOUT — WHITE */
+  .about {
+    padding: 120px 60px;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--grey-mid); margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 1; letter-spacing: 2px; margin-bottom: 24px; color: var(--black);
+  }
+  .outline-black { -webkit-text-stroke: 1.5px var(--black); color: transparent; }
+  .outline-white { -webkit-text-stroke: 1.5px var(--white); color: transparent; }
+
+  .about-text p {
+    color: #555; font-size: 16px; line-height: 1.8; font-weight: 300; margin-bottom: 16px;
+  }
+
+  .pillars { display: flex; flex-direction: column; gap: 16px; }
+  .pillar {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 24px; background: var(--off-white);
+    border-left: 3px solid var(--black);
+    transition: all 0.3s;
+  }
+  .pillar:hover { background: var(--off-white2); transform: translateX(6px); }
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; color: var(--black); opacity: 0.15; line-height: 1; min-width: 40px;
+  }
+  .pillar-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; color: var(--black);
+  }
+  .pillar-info p { font-size: 14px; color: var(--grey-mid); font-weight: 300; line-height: 1.6; }
+
+  /* DIVIDER */
+  .divider { height: 4px; background: linear-gradient(to right, var(--black), #555, var(--black)); }
+
+  /* VIDEOS — BLACK */
+  .videos-section { padding: 100px 60px; background: var(--black); }
+  .videos-header {
+    max-width: 1200px; margin: 0 auto 60px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+
+  .videos-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+
+  .video-card {
+    background: var(--black2); overflow: hidden;
+    transition: transform 0.3s; border: 1px solid var(--black3);
+  }
+  .video-card:hover { transform: translateY(-6px); border-color: #333; }
+
+  .video-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--black3);
+  }
+  .thumb-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; letter-spacing: 4px; color: rgba(255,255,255,0.06);
+  }
+  .play-btn {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+    background: rgba(0,0,0,0.5); z-index: 2;
+  }
+  .play-icon {
+    width: 56px; height: 56px;
+    border: 2px solid var(--white); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-icon::after {
+    content: '';
+    border-left: 16px solid var(--white);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    margin-left: 4px;
+  }
+  .video-card:hover .play-btn { opacity: 1; }
+
+  .video-info { padding: 20px; }
+  .video-category {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey-mid); margin-bottom: 8px;
+  }
+  .video-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700; line-height: 1.3; margin-bottom: 10px;
+    text-transform: uppercase; letter-spacing: 1px; color: var(--white);
+  }
+  .video-meta { font-size: 12px; color: #444; font-weight: 300; }
+
+  /* TOPICS — WHITE */
+  .topics-wrap { background: var(--white); padding: 100px 0; }
+  .topics-section { padding: 0 60px; max-width: 1200px; margin: 0 auto; }
+
+  .topics-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 60px; background: var(--off-white2);
+  }
+  .topic-card {
+    background: var(--white); padding: 40px;
+    position: relative; overflow: hidden; transition: all 0.3s;
+  }
+  .topic-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--black);
+    transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s;
+  }
+  .topic-card:hover::after { transform: scaleY(1); }
+  .topic-card:hover { background: var(--off-white); }
+  .topic-icon { font-size: 30px; margin-bottom: 20px; }
+  .topic-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 2px; margin-bottom: 12px; color: var(--black);
+  }
+  .topic-desc { font-size: 14px; color: var(--grey-mid); line-height: 1.6; font-weight: 300; }
+
+  /* CTA — BLACK */
+  .cta-section {
+    background: var(--black);
+    padding: 130px 60px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 220px; letter-spacing: 10px;
+    color: rgba(255,255,255,0.025);
+    line-height: 0.85; pointer-events: none; white-space: nowrap;
+  }
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    letter-spacing: 4px; color: var(--white);
+    margin-bottom: 20px; position: relative;
+  }
+  .cta-section p {
+    color: var(--grey-mid); font-size: 16px; font-weight: 300;
+    max-width: 480px; margin: 0 auto 44px;
+    position: relative; line-height: 1.7;
+  }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; position: relative; }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: #444;
+    position: relative;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--white); animation: blink 1.5s ease infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.2; }
+  }
+
+  /* FOOTER — WHITE */
+  footer {
+    background: var(--off-white);
+    padding: 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--off-white2);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; letter-spacing: 4px; color: var(--black);
+  }
+  .footer-logo span { -webkit-text-stroke: 1px var(--black); color: transparent; }
+  .footer-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--grey-mid); margin-top: 4px;
+  }
+  .footer-links { display: flex; gap: 32px; list-style: none; }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--grey-mid); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--black); }
+  .footer-copy { font-size: 12px; color: var(--grey-light); font-weight: 300; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero-title { font-size: 72px; }
+    .stats-bar { flex-wrap: wrap; gap: 30px; padding: 30px 24px; }
+    .about { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+    .videos-section, .cta-section { padding: 60px 24px; }
+    .topics-section { padding: 0 24px; }
+    .topics-wrap { padding: 60px 0; }
+    .videos-grid, .topics-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 30px; text-align: center; padding: 40px 24px; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .videos-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .cta-bg-text { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">NEXTGEN <span>WEALTH</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="https://www.youtube.com/@NextGenWealth-z3l" target="_blank" class="nav-cta">Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- HERO — BLACK -->
+<section class="hero">
+  <div class="geo geo-1"></div>
+  <div class="geo geo-2"></div>
+  <div class="geo geo-3"></div>
+  <div class="geo geo-dot"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Welcome to the Channel</p>
+    <h1 class="hero-title">
+      <span class="solid">NEXTGEN</span>
+      <span class="outline-hero">WEALTH</span>
+    </h1>
+    <p class="hero-tagline">
+      <span>Finance</span> &nbsp;|&nbsp; <span>Mindset</span> &nbsp;|&nbsp; <span>Discipline</span>
+    </p>
+    <div class="hero-btns">
+      <a href="https://www.youtube.com/@NextGenWealth-z3l" target="_blank" class="btn-white">Watch Now</a>
+      <a href="#about" class="btn-outline-white">Learn More</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS — WHITE -->
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <div class="stat-number">100+</div>
+    <div class="stat-label">Videos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">GROWING</div>
+    <div class="stat-label">Community</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">3</div>
+    <div class="stat-label">Core Pillars</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">FREE</div>
+    <div class="stat-label">Knowledge</div>
+  </div>
+</div>
+
+<!-- ABOUT — WHITE -->
+<section class="about" id="about">
+  <div class="about-text reveal">
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-title">
+      BUILD YOUR<br>
+      <span class="outline-black">FUTURE</span><br>
+      TODAY
+    </h2>
+    <p>NextGen Wealth is a YouTube channel dedicated to helping the next generation master their money, sharpen their mindset, and build real, lasting wealth through discipline.</p>
+    <p>No fluff. No get-rich-quick schemes. Just practical, real-world financial education that actually works.</p>
+  </div>
+
+  <div class="pillars reveal">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <div class="pillar-info">
+        <h3>Finance</h3>
+        <p>Investing, budgeting, stocks, crypto, and building multiple income streams. Real strategies for real results.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <div class="pillar-info">
+        <h3>Mindset</h3>
+        <p>Wealth starts in the mind. We break down the psychology of success and how to think like the wealthy.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <div class="pillar-info">
+        <h3>Discipline</h3>
+        <p>Consistency beats motivation. We show you the habits and routines that separate the successful from the rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEOS — BLACK -->
+<section class="videos-section" id="videos">
+  <div class="videos-header reveal">
+    <div>
+      <p class="section-label" style="color: var(--grey-mid);">Content</p>
+      <h2 class="section-title" style="color: var(--white); font-size: clamp(36px, 4vw, 56px);">
+        LATEST<br><span class="outline-white">VIDEOS</span>
+      </h2>
+    </div>
+    <a href="https://www.youtube.com/@NextGenWealth-z3l" target="_blank" class="btn-outline-white">View All →</a>
+  </div>
+
+  <div class="videos-grid reveal">
+    <a href="https://www.youtube.com/@NextGenWealth-z3l" target="_blank" style="text-decoration:none; color:inherit;">
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="thumb-label">INVEST</div>
+          <div class="play-btn"><div class="play-icon"></div></div>
+        </div>
+        <div class="video-info">
+          <p class="video-category">Finance</p>
+          <h3 class="video-title">How to Start Investing With $100</h3>
+          <p class="video-meta">NextGen Wealth Channel</p>
+        </div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/@NextGenWealth-z3l" target="_blank" style="text-decoration:none; color:inherit;">
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="thumb-label">MINDSET</div>
+          <div class="play-btn"><div class="play-icon"></div></div>
+        </div>
+        <div class="video-info">
+          <p class="video-category">Mindset</p>
+          <h3 class="video-title">The Wealth Mindset Nobody Talks About</h3>
+          <p class="video-meta">NextGen Wealth Channel</p>
+        </div>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/@NextGenWealth-z3l" target="_blank" style="text-decoration:none; color:inherit;">
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="thumb-label">HABITS</div>
+          <div class="play-btn"><div class="play-icon"></div></div>
+        </div>
+        <div class="video-info">
+          <p class="video-category">Discipline</p>
+          <h3 class="video-title">5 Daily Habits of Self-Made Millionaires</h3>
+          <p class="video-meta">NextGen Wealth Channel</p>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOPICS — WHITE -->
+<div class="topics-wrap">
+  <section class="topics-section" id="topics">
+    <div class="reveal" style="text-align:center; margin-bottom: 60px;">
+      <p class="section-label">What We Cover</p>
+      <h2 class="section-title">TOPICS WE <span class="outline-black">MASTER</span></h2>
+    </div>
+    <div class="topics-grid reveal">
+      <div class="topic-card">
+        <div class="topic-icon">📈</div>
+        <h3 class="topic-name">Investing</h3>
+        <p class="topic-desc">Stocks, ETFs, index funds, real estate and crypto. How to grow your money while you sleep.</p>
+      </div>
+      <div class="topic-card">
+        <div class="topic-icon">💰</div>
+        <h3 class="topic-name">Budgeting</h3>
+        <p class="topic-desc">Master your cash flow. Spending plans, saving strategies, and cutting the noise.</p>
+      </div>
+      <div class="topic-card">
+        <div class="topic-icon">🧠</div>
+        <h3 class="topic-name">Wealth Psychology</h3>
+        <p class="topic-desc">How the rich think differently. Breaking poverty mindsets and installing abundance.</p>
+      </div>
+      <div class="topic-card">
+        <div class="topic-icon">🔥</div>
+        <h3 class="topic-name">Side Hustles</h3>
+        <p class="topic-desc">Real income streams for the modern era. Digital, physical, and passive income ideas.</p>
+      </div>
+      <div class="topic-card">
+        <div class="topic-icon">⚙️</div>
+        <h3 class="topic-name">Discipline & Habits</h3>
+        <p class="topic-desc">The unglamorous grind that creates results. Routines, accountability, and consistency.</p>
+      </div>
+      <div class="topic-card">
+        <div class="topic-icon">🎯</div>
+        <h3 class="topic-name">Goal Setting</h3>
+        <p class="topic-desc">How to set financial goals you'll actually hit. Strategy over motivation, always.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CTA — BLACK -->
+<section class="cta-section">
+  <div class="cta-bg-text">NEXTGEN<br>WEALTH</div>
+  <h2 class="reveal">
+    READY TO BUILD<br>
+    <span class="outline-white">YOUR WEALTH?</span>
+  </h2>
+  <p class="reveal">Join thousands learning how to take control of their financial future. New videos every week — completely free.</p>
+  <div class="cta-btns reveal">
+    <a href="https://www.youtube.com/@NextGenWealth-z3l" target="_blank" class="btn-white">Subscribe Free →</a>
+  </div>
+  <div class="live-badge reveal">
+    <div class="live-dot"></div>
+    Live & growing on YouTube
+  </div>
+</section>
+
+<!-- FOOTER — WHITE -->
+<footer>
+  <div>
+    <div class="footer-logo">NEXTGEN <span>WEALTH</span></div>
+    <div class="footer-tagline">Finance · Mindset · Discipline</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="https://www.youtube.com/@NextGenWealth-z3l" target="_blank">YouTube</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 NextGen Wealth. All rights reserved.</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 5 + 'px';
+    cursor.style.top = my - 5 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 17 + 'px';
+    ring.style.top = ry - 17 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; ring.style.transform = 'scale(0.5)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
